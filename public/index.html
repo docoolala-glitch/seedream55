@@ -13,7 +13,16 @@
     <p>输入一个主题，生成一张可以点、可以找、可以拼的互动场景课件。</p>
   </header>
 
-  <form id="create" class="panel create">
+  <form id="login" class="panel create" hidden>
+    <label class="field grow">
+      <span>生成课件需要密码</span>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="请输入密码">
+    </label>
+    <button class="btn primary" type="submit">进入</button>
+    <p class="hint" id="loginHint">不输入密码也可以打开下面已经生成好的课件。</p>
+  </form>
+
+  <form id="create" class="panel create" hidden>
     <label class="field grow">
       <span>课件主题</span>
       <input id="topic" maxlength="60" required placeholder="例如：池塘生态系统、古诗里的春天、生活中的立体图形">
@@ -56,10 +65,41 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let timer = null;
 
+// 密码只保存在当前标签页里，关掉就要重新输入
+const store = {
+  get: () => { try { return sessionStorage.getItem('adminPassword') || ''; } catch { return ''; } },
+  set: (v) => { try { v ? sessionStorage.setItem('adminPassword', v) : sessionStorage.removeItem('adminPassword'); } catch {} },
+};
+let password = store.get();
+
+function showForms(unlocked) {
+  $('login').hidden = unlocked;
+  $('create').hidden = !unlocked;
+}
+
+// 需要密码的请求统一从这里发；密码失效时退回到输入密码的界面
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + encodeURIComponent(password) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const out = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    password = '';
+    store.set('');
+    showForms(false);
+    $('loginHint').classList.add('error');
+    $('loginHint').textContent = '密码已失效，请重新输入。';
+  }
+  if (!res.ok) throw new Error(out.error || '请求失败');
+  return out;
+}
+
 async function refresh() {
   let lessons = [];
   try {
-    lessons = await (await fetch('/api/lessons')).json();
+    lessons = await (await fetch('api/lessons')).json();
   } catch {
     return;
   }
@@ -70,7 +110,7 @@ async function refresh() {
 }
 
 function card(l) {
-  const thumb = l.scene ? `<img src="/lessons/${l.id}/${l.scene}" alt="">` : '<div class="thumb-empty"></div>';
+  const thumb = l.scene ? `<img src="lessons/${l.id}/${l.scene}" alt="">` : '<div class="thumb-empty"></div>';
   const meta = `${esc(l.subject || '科学')} · ${esc(l.grade)} · ${l.status === 'ready' ? l.layers.filter((x) => x.isObject).length : l.count} 个对象`;
   let state;
   if (l.status === 'ready') state = `<a class="btn primary" href="play.html?id=${l.id}">打开课件</a>`;
@@ -91,13 +131,7 @@ $('create').addEventListener('submit', async (e) => {
   const btn = $('submit');
   btn.disabled = true;
   try {
-    const res = await fetch('/api/lessons', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subject: $('subject').value, topic: $('topic').value, grade: $('grade').value, count: Number($('count').value) }),
-    });
-    const out = await res.json();
-    if (!res.ok) throw new Error(out.error || '提交失败');
+    await post('api/lessons', { subject: $('subject').value, topic: $('topic').value, grade: $('grade').value, count: Number($('count').value) });
     $('topic').value = '';
     $('formHint').classList.remove('error');
     $('formHint').textContent = '已开始生成，可以留在本页等待，完成后会出现“打开课件”。';
@@ -115,20 +149,46 @@ $('list').addEventListener('click', async (e) => {
   if (!btn) return;
   btn.disabled = true;
   try {
-    const res = await fetch(`/api/lessons/${btn.dataset.retry}/retry`, { method: 'POST' });
-    if (!res.ok) throw new Error((await res.json()).error || '重试失败');
+    await post(`api/lessons/${btn.dataset.retry}/retry`);
   } catch (err) {
-    $('formHint').classList.add('error');
-    $('formHint').textContent = err.message;
+    const hint = $(password ? 'formHint' : 'loginHint');
+    hint.classList.add('error');
+    hint.textContent = password ? err.message : '重试需要先输入密码。';
   }
   refresh();
 });
 
-fetch('/api/subjects')
+fetch('api/subjects')
   .then((r) => r.json())
   .then((list) => {
     $('subject').innerHTML = list.map((s) => `<option>${esc(s)}</option>`).join('');
   });
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const hint = $('loginHint');
+  try {
+    const res = await fetch('api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: $('password').value }),
+    });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || '登录失败');
+    password = $('password').value;
+    store.set(password);
+    $('password').value = '';
+    showForms(true);
+  } catch (err) {
+    hint.classList.add('error');
+    hint.textContent = err.message;
+  }
+});
+
+// 服务端没设密码（只在本机用）时直接显示生成表单
+fetch('api/config')
+  .then((r) => r.json())
+  .then((c) => showForms(!c.passwordRequired || !!password))
+  .catch(() => showForms(true));
 
 refresh();
 </script>

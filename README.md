@@ -77,6 +77,31 @@ API Key 也可以写在项目根目录的 `.env` 文件里（`ARK_API_KEY=...`�
 | `ARK_CHAT_MODEL` | `doubao-seed-2-0-mini-260428` | 场景策划 |
 | `ARK_CARD_MODEL` | `doubao-seed-2-1-pro-260915` | 知识卡和分类 |
 
+| `ADMIN_PASSWORD` | 无 | 生成课件所需的密码；不设则不需要密码 |
+| `HOST` | `127.0.0.1` | 监听地址；改成 `0.0.0.0` 才能从公网访问 |
+| `MAX_LESSONS_PER_DAY` | `30` | 24 小时内最多生成多少份课件 |
+
+### 放到公网
+
+生成课件会消耗你的方舟额度，所以公网上的后台必须有密码。
+
+- 设置 `ADMIN_PASSWORD` 后，生成和重试都要先输入密码；查看和打开已有课件不需要。
+- 同一来源 10 分钟内输错 10 次密码会被暂时拒绝。
+- `HOST` 不是本机地址而又没有设置密码时，服务会拒绝启动。
+- 密码和 API Key 都通过环境变量或 `.env` 提供，不要写进代码。这个仓库是公开的，写进来就等于公开。
+
+仓库里的 [`Dockerfile`](Dockerfile) 可以直接构建。运行时提供 `ARK_API_KEY` 和 `ADMIN_PASSWORD`，并给 `/app/lessons` 挂载持久化存储：
+
+```bash
+docker build -t scene-lesson .
+```
+
+```bash
+docker run -p 8080:8080 -e ARK_API_KEY=你的Key -e ADMIN_PASSWORD=你的密码 -v scene-lessons:/app/lessons scene-lesson
+```
+
+GitHub Pages 只能托管静态文件，跑不了这个后台，所以 `docs/` 里的演示站点没有生成功能。
+
 ### 更新演示站点
 
 生成的课件保存在 `lessons/`（不提交）。要把其中一些放进演示站点，在 [`scripts/build-demo.mjs`](scripts/build-demo.mjs) 的 `DEMOS` 里填上课件编号，然后运行：
@@ -89,12 +114,14 @@ npm run demo
 
 ```
 server.mjs              本地服务：静态页面 + 生成接口
+lib/env.mjs             读取 .env
 lib/ark.mjs             火山方舟 API 的最小封装
 lib/pipeline.mjs        生成管线和各学科的要求
 public/index.html       老师端：填主题、看进度、重试
 public/play.html|js     学生端：四种玩法
 scripts/build-demo.mjs  生成静态演示站点
 docs/                   演示站点（GitHub Pages）
+Dockerfile              把后台部署到公网用的镜像
 ```
 
 ## 已知的问题

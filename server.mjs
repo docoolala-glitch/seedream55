@@ -1,4 +1,5 @@
-// 场景课件原型的本地服务：静态页面 + 课件生成接口。零依赖，`node server.mjs` 即可。
+// 场景课件原型的服务：静态页面 + 课件生成接口。
+import './lib/env.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,10 @@ const ROOT = import.meta.dirname;
 const PUBLIC = path.join(ROOT, 'public');
 const LESSONS = path.join(ROOT, 'lessons');
 const PORT = Number(process.env.PORT) || 5178;
+const HOST = process.env.HOST || '127.0.0.1';
+// 生成课件要花钱，所以放到公网时必须设置密码；只在本机使用时可以不设。
+const PASSWORD = process.env.ADMIN_PASSWORD || '';
+const MAX_LESSONS_PER_DAY = Number(process.env.MAX_LESSONS_PER_DAY) || 30;
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -73,6 +78,50 @@ function readBody(req) {
   });
 }
 
+/* ---------- 密码校验 ---------- */
+const digest = (s) => crypto.createHash('sha256').update(String(s)).digest();
+const passwordMatches = (given) => crypto.timingSafeEqual(digest(given), digest(PASSWORD));
+
+// 密码错误次数限制：同一来源 10 分钟内错 10 次就暂时拒绝，防止被逐个试出来。
+const failures = new Map();
+const WINDOW = 10 * 60 * 1000;
+const clientOf = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
+function lockedOut(req) {
+  const f = failures.get(clientOf(req));
+  return !!f && Date.now() - f.since < WINDOW && f.count >= 10;
+}
+function recordFailure(req) {
+  const key = clientOf(req);
+  const f = failures.get(key);
+  if (!f || Date.now() - f.since >= WINDOW) failures.set(key, { since: Date.now(), count: 1 });
+  else f.count++;
+}
+
+// 检查请求是否带了正确的密码；不通过时直接回应并返回 false。
+function requirePassword(req, res, given) {
+  if (!PASSWORD) return true;
+  if (lockedOut(req)) return send(res, 429, { error: '密码错误次数过多，请 10 分钟后再试' }), false;
+  if (given === undefined) {
+    const h = req.headers.authorization || '';
+    try {
+      given = h.startsWith('Bearer ') ? decodeURIComponent(h.slice(7)) : '';
+    } catch {
+      given = '';
+    }
+  }
+  if (passwordMatches(given)) return true;
+  recordFailure(req);
+  return send(res, 401, { error: '密码不正确' }), false;
+}
+
+async function login(req, res) {
+  let input = {};
+  try {
+    input = JSON.parse(await readBody(req));
+  } catch {}
+  if (requirePassword(req, res, String(input.password ?? ''))) send(res, 200, { ok: true });
+}
+
 async function createLesson(req, res) {
   let input;
   try {
@@ -86,6 +135,8 @@ async function createLesson(req, res) {
   const count = Math.max(4, Math.min(30, Number(input.count) || 12));
   if (!topic) return send(res, 400, { error: '请填写课件主题' });
   if (!apiKey()) return send(res, 500, { error: '服务端未配置 ARK_API_KEY' });
+  const today = listLessons().filter((l) => Date.now() - l.createdAt < 24 * 3600 * 1000).length;
+  if (today >= MAX_LESSONS_PER_DAY) return send(res, 429, { error: `最近 24 小时已生成 ${today} 份课件，达到上限，请明天再试` });
 
   const lesson = {
     id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
@@ -131,6 +182,12 @@ function retryLesson(res, id) {
 }
 const STAGE_ORDER = ['planning', 'drawing', 'splitting', 'writing', 'packing'];
 
+const LOOPBACK = ['127.0.0.1', 'localhost', '::1'];
+if (!LOOPBACK.includes(HOST) && !PASSWORD) {
+  console.error('拒绝启动：HOST 不是本机地址时必须设置 ADMIN_PASSWORD，否则任何人都能用你的 API Key 生成课件。');
+  process.exit(1);
+}
+
 http
   .createServer(async (req, res) => {
     try {
@@ -139,10 +196,12 @@ http
 
       if (p === '/api/subjects' && req.method === 'GET') return send(res, 200, Object.keys(SUBJECTS));
       if (p === '/api/lessons' && req.method === 'GET') return send(res, 200, listLessons());
-      if (p === '/api/lessons' && req.method === 'POST') return await createLesson(req, res);
+      if (p === '/api/config' && req.method === 'GET') return send(res, 200, { passwordRequired: !!PASSWORD });
+      if (p === '/api/login' && req.method === 'POST') return await login(req, res);
+      if (p === '/api/lessons' && req.method === 'POST') return requirePassword(req, res) && (await createLesson(req, res));
 
       const retry = /^\/api\/lessons\/([a-z0-9]+)\/retry$/.exec(p);
-      if (retry && req.method === 'POST') return retryLesson(res, retry[1]);
+      if (retry && req.method === 'POST') return requirePassword(req, res) && retryLesson(res, retry[1]);
 
       const m = /^\/lessons\/([a-z0-9]+)\/([\w.-]+)$/.exec(p);
       if (m && req.method === 'GET') return serveFile(res, path.join(LESSONS, m[1]), m[2]);
@@ -154,7 +213,7 @@ http
       send(res, 500, { error: '服务器内部错误' });
     }
   })
-  .listen(PORT, '127.0.0.1', () => {
-    console.log(`场景课件原型已启动：http://localhost:${PORT}`);
+  .listen(PORT, HOST, () => {
+    console.log(`场景课件原型已启动：http://localhost:${PORT}（生成课件${PASSWORD ? '需要' : '不需要'}密码）`);
     if (!apiKey()) console.warn('注意：未检测到 ARK_API_KEY，无法生成新课件。');
   });
