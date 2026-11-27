@@ -2,4 +2,4 @@ node_modules/
 .env
 .DS_Store
 # 老师端生成的课件是运行时数据；演示用的课件在 docs/lessons/ 里
-lessons/
+/lessons/

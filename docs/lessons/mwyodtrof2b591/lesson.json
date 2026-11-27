@@ -1,0 +1,220 @@
+{
+  "id": "mwyodtrof2b591",
+  "subject": "物理",
+  "topic": "生活中的杠杆",
+  "grade": "初中",
+  "count": 10,
+  "title": "生活中的杠杆",
+  "status": "ready",
+  "createdAt": 1795765450740,
+  "done": {
+    "planning": true,
+    "drawing": true,
+    "splitting": true,
+    "writing": true,
+    "packing": true
+  },
+  "timings": {
+    "planning": 3.8,
+    "drawing": 103.4,
+    "splitting": 99.7,
+    "writing": 25,
+    "packing": 1.9
+  },
+  "intro": "找一找身边的杠杆，感受物理乐趣",
+  "objects": [
+    "开瓶器",
+    "跷跷板",
+    "羊角锤",
+    "镊子",
+    "剪刀",
+    "天平",
+    "撬棍",
+    "船桨",
+    "指甲剪",
+    "跷跷板"
+  ],
+  "imagePrompt": "16:9横版，儿童科普扁平卡通插画，色彩明快；10个对象：开瓶器在左上方、跷跷板在左下方、羊角锤在中间偏左上、镊子在中间偏右上、剪刀在中间、天平在中间偏左下、撬棍在中间偏右下、船桨在右上方、指甲剪在右下方、扳手在最上方中间；每个对象完整可见、互不重叠、带白色细描边、结构规范清晰；背景简洁，无文字水印",
+  "scene": "scene.webp",
+  "base": "base.webp",
+  "width": 2731,
+  "height": 1536,
+  "layers": [
+    {
+      "id": 1,
+      "file": "layer-01.webp",
+      "box": [
+        68,
+        109,
+        251,
+        471
+      ],
+      "rawName": "米黄色手柄带螺旋金属结构的开瓶器",
+      "rawDescription": "米黄色手柄带螺旋金属结构的开瓶器",
+      "isObject": true,
+      "name": "开瓶器",
+      "fact": "绕固定点转动，动力臂大于阻力臂，是省力杠杆。",
+      "clue": "用来开启瓶盖，用较小的力获得较大作用力。",
+      "category": "省力杠杆",
+      "reason": "动力臂大于阻力臂，能省力开瓶盖"
+    },
+    {
+      "id": 2,
+      "file": "layer-02.webp",
+      "box": [
+        18,
+        454,
+        342,
+        847
+      ],
+      "rawName": "红板黄支架绿底座的跷跷板",
+      "rawDescription": "红板黄支架绿底座的跷跷板",
+      "isObject": true,
+      "name": "跷跷板",
+      "fact": "绕支点转动，利用杠杆平衡条件改变两端升降。",
+      "clue": "两端可上下运动，乘坐者位置会影响平衡。",
+      "category": "等臂杠杆",
+      "reason": "两侧力臂相等，不省力也不费力"
+    },
+    {
+      "id": 3,
+      "file": "layer-03.webp",
+      "box": [
+        223,
+        229,
+        425,
+        650
+      ],
+      "rawName": "黄锤头蓝手柄的羊角锤",
+      "rawDescription": "黄锤头蓝手柄的羊角锤",
+      "isObject": true,
+      "name": "羊角锤",
+      "fact": "拔钉时绕支撑点转动，动力臂较长，属于省力杠杆。",
+      "clue": "既能敲击，又能夹住钉子把它拔出。",
+      "category": "省力杠杆",
+      "reason": "动力臂较长，拔钉子时省力"
+    },
+    {
+      "id": 4,
+      "file": "layer-04.webp",
+      "box": [
+        548,
+        68,
+        796,
+        402
+      ],
+      "rawName": "黄色金属镊子",
+      "rawDescription": "黄色金属镊子",
+      "isObject": true,
+      "name": "镊子",
+      "fact": "支点在末端，动力臂小于阻力臂，是费力杠杆。",
+      "clue": "手指捏合两端，可夹取细小物品。",
+      "category": "费力杠杆",
+      "reason": "阻力臂较长，费力但手指移动小"
+    },
+    {
+      "id": 5,
+      "file": "layer-05.webp",
+      "box": [
+        409,
+        319,
+        648,
+        720
+      ],
+      "rawName": "蓝手柄银刀刃的剪刀",
+      "rawDescription": "蓝手柄银刀刃的剪刀",
+      "isObject": true,
+      "name": "剪刀",
+      "fact": "两片刀刃绕轴转动，利用杠杆传递手指的力。",
+      "clue": "两刃交叉开合，可剪开纸张或布料。",
+      "category": "省力杠杆",
+      "reason": "手柄处动力臂较长，剪东西省力"
+    },
+    {
+      "id": 6,
+      "file": "layer-06.webp",
+      "box": [
+        246,
+        572,
+        532,
+        996
+      ],
+      "rawName": "金色支架配蓝色托盘的天平",
+      "rawDescription": "金色支架配蓝色托盘的天平",
+      "isObject": true,
+      "name": "天平",
+      "fact": "横梁等臂，平衡时两边重力相等，是等臂杠杆。",
+      "clue": "两边托盘水平时，可比较物体质量。",
+      "category": "等臂杠杆",
+      "reason": "两盘力臂相等，用来比较质量"
+    },
+    {
+      "id": 7,
+      "file": "layer-07.webp",
+      "box": [
+        517,
+        586,
+        777,
+        988
+      ],
+      "rawName": "黑弯钩黄黑手柄的撬棍",
+      "rawDescription": "黑弯钩黄黑手柄的撬棍",
+      "isObject": true,
+      "name": "撬棍",
+      "fact": "支撑点附近施力撬动，动力臂较长，是省力杠杆。",
+      "clue": "一端弯曲，可伸入缝隙撬动重物。",
+      "category": "省力杠杆",
+      "reason": "动力臂大于阻力臂，撬动时省力"
+    },
+    {
+      "id": 8,
+      "file": "layer-08.webp",
+      "box": [
+        685,
+        211,
+        966,
+        698
+      ],
+      "rawName": "蓝铲身黄手柄的船桨",
+      "rawDescription": "蓝铲身黄手柄的船桨",
+      "isObject": true,
+      "name": "船桨",
+      "fact": "划水时绕支点转动，桨柄端省距离，属于费力杠杆。",
+      "clue": "一端拨水，可推动小船前进。",
+      "category": "费力杠杆",
+      "reason": "手移小距离，桨端移大距离，属费力"
+    },
+    {
+      "id": 9,
+      "file": "layer-09.webp",
+      "box": [
+        718,
+        614,
+        966,
+        956
+      ],
+      "rawName": "银黄配色的指甲剪",
+      "rawDescription": "银黄配色的指甲剪",
+      "isObject": true,
+      "name": "指甲剪",
+      "fact": "由多个杠杆组合，按压长柄可增大力来剪断指甲。",
+      "clue": "按压手柄，刃口合拢修剪指甲。",
+      "category": "省力杠杆",
+      "reason": "刀刃部分动力臂较长，剪指甲省力"
+    }
+  ],
+  "usage": {
+    "input_images": 1,
+    "generated_images": 10,
+    "output_tokens": 163865,
+    "total_tokens": 163865
+  },
+  "sort": {
+    "question": "这些杠杆分别属于哪类？",
+    "categories": [
+      "省力杠杆",
+      "费力杠杆",
+      "等臂杠杆"
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "mwyo7tbb3b595f",
+  "subject": "英语",
+  "topic": "On the farm 农场里的动物",
+  "grade": "小学低年级",
+  "count": 10,
+  "title": "农场动物大集合",
+  "status": "ready",
+  "createdAt": 1795765170215,
+  "done": {
+    "planning": true,
+    "drawing": true,
+    "splitting": true,
+    "writing": true,
+    "packing": true
+  },
+  "timings": {
+    "planning": 4.3,
+    "drawing": 23,
+    "splitting": 160.2,
+    "writing": 20.6,
+    "packing": 2.4
+  },
+  "intro": "认识农场里的可爱动物吧！",
+  "objects": [
+    "奶牛",
+    "母鸡",
+    "绵羊",
+    "小猪",
+    "白马",
+    "山羊",
+    "鸭子",
+    "火鸡",
+    "兔子",
+    "鹅"
+  ],
+  "imagePrompt": "16:9横版，儿童科普扁平卡通插画，色彩明快，画面中无任何文字；10个完整可见、互不重叠、大小适中的动物，带白色细描边，分散在画面各处；依次为：左侧的奶牛，左中的母鸡，中间偏左的绵羊，中间的小猪，中间偏右的白马，右侧的山羊，左下方的鸭子，右下方的火鸡，中间下方的兔子，右中侧的鹅；背景为简洁的农场草地与低矮栅栏，风格可爱童趣，适配小学低年级认知。",
+  "scene": "scene.webp",
+  "base": "base.webp",
+  "width": 2731,
+  "height": 1536,
+  "layers": [
+    {
+      "id": 1,
+      "file": "layer-01.webp",
+      "box": [
+        0,
+        237,
+        329,
+        739
+      ],
+      "rawName": "黑白花奶牛，带白色描边，站立在草地上",
+      "rawDescription": "黑白花奶牛，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "cow",
+      "fact": "The cow is black and white.（这头奶牛是黑白相间的。）",
+      "clue": "It is black and white. It can give us milk.",
+      "category": "Four legs",
+      "reason": "A cow has four legs."
+    },
+    {
+      "id": 2,
+      "file": "layer-02.webp",
+      "box": [
+        187,
+        464,
+        340,
+        758
+      ],
+      "rawName": "棕色母鸡，带红色鸡冠和肉垂，带白色描边，站立在草地上",
+      "rawDescription": "棕色母鸡，带红色鸡冠和肉垂，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "hen",
+      "fact": "The hen is brown.（这只母鸡是棕色的。）",
+      "clue": "It is brown with a red comb. It can lay eggs.",
+      "category": "Two legs",
+      "reason": "A hen has two legs."
+    },
+    {
+      "id": 3,
+      "file": "layer-03.webp",
+      "box": [
+        297,
+        370,
+        501,
+        698
+      ],
+      "rawName": "米白色卷毛绵羊，带白色描边，站立在草地上",
+      "rawDescription": "米白色卷毛绵羊，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "sheep",
+      "fact": "The sheep has curly wool.（这只绵羊有卷卷的毛。）",
+      "clue": "It is white and fluffy with curly wool.",
+      "category": "Four legs",
+      "reason": "A sheep has four legs."
+    },
+    {
+      "id": 4,
+      "file": "layer-04.webp",
+      "box": [
+        459,
+        419,
+        666,
+        710
+      ],
+      "rawName": "粉色小猪，带卷曲尾巴，带白色描边，站立在草地上",
+      "rawDescription": "粉色小猪，带卷曲尾巴，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "pig",
+      "fact": "The pig is pink.（这只小猪是粉色的。）",
+      "clue": "It is pink and has a curly tail.",
+      "category": "Four legs",
+      "reason": "A pig has four legs."
+    },
+    {
+      "id": 5,
+      "file": "layer-05.webp",
+      "box": [
+        543,
+        84,
+        885,
+        688
+      ],
+      "rawName": "白色白马，带浅金色鬃毛和尾巴，带白色描边，站立在草地上",
+      "rawDescription": "白色白马，带浅金色鬃毛和尾巴，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "horse",
+      "fact": "The horse is white.（这匹马是白色的。）",
+      "clue": "It is white with a long blonde mane.",
+      "category": "Four legs",
+      "reason": "A horse has four legs."
+    },
+    {
+      "id": 6,
+      "file": "layer-06.webp",
+      "box": [
+        810,
+        281,
+        1000,
+        667
+      ],
+      "rawName": "白色山羊，带棕色弯角和黑色下巴胡须，带白色描边，站立在草地上",
+      "rawDescription": "白色山羊，带棕色弯角和黑色下巴胡须，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "goat",
+      "fact": "The goat has two horns.（这只山羊有两只角。）",
+      "clue": "It is white with two horns and a little beard.",
+      "category": "Four legs",
+      "reason": "A goat has four legs."
+    },
+    {
+      "id": 7,
+      "file": "layer-07.webp",
+      "box": [
+        208,
+        616,
+        398,
+        942
+      ],
+      "rawName": "白色鸭子，带橙色喙和脚，带白色描边，站立在草地上",
+      "rawDescription": "白色鸭子，带橙色喙和脚，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "duck",
+      "fact": "The duck has orange feet.（这只鸭子有橙色的脚。）",
+      "clue": "It is white with an orange beak and orange feet.",
+      "category": "Two legs",
+      "reason": "A duck has two legs."
+    },
+    {
+      "id": 8,
+      "file": "layer-08.webp",
+      "box": [
+        566,
+        559,
+        822,
+        977
+      ],
+      "rawName": "火鸡，深棕色羽毛，红色头部，展开带棕白相间环纹的尾羽，带白色描边，站立在草地上",
+      "rawDescription": "火鸡，深棕色羽毛，红色头部，展开带棕白相间环纹的尾羽，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "turkey",
+      "fact": "The turkey has a big tail.（这只火鸡有大大的尾羽。）",
+      "clue": "It is brown with a red head and a big fan-shaped tail.",
+      "category": "Two legs",
+      "reason": "A turkey has two legs."
+    },
+    {
+      "id": 9,
+      "file": "layer-09.webp",
+      "box": [
+        383,
+        620,
+        553,
+        934
+      ],
+      "rawName": "浅米色兔子，长耳朵带粉色内耳，带白色描边，蹲坐在草地上",
+      "rawDescription": "浅米色兔子，长耳朵带粉色内耳，带白色描边，蹲坐在草地上",
+      "isObject": true,
+      "name": "rabbit",
+      "fact": "The rabbit has long ears.（这只兔子有长长的耳朵。）",
+      "clue": "It is small and white with long ears.",
+      "category": "Four legs",
+      "reason": "A rabbit has four legs."
+    },
+    {
+      "id": 10,
+      "file": "layer-10.webp",
+      "box": [
+        778,
+        477,
+        946,
+        811
+      ],
+      "rawName": "白色鹅，带橙色喙和脚，颈部有黑色斑点，带白色描边，站立在草地上",
+      "rawDescription": "白色鹅，带橙色喙和脚，颈部有黑色斑点，带白色描边，站立在草地上",
+      "isObject": true,
+      "name": "goose",
+      "fact": "The goose has a long neck.（这只鹅有长长的脖子。）",
+      "clue": "It is white with a long neck and an orange beak.",
+      "category": "Two legs",
+      "reason": "A goose has two legs."
+    }
+  ],
+  "usage": {
+    "input_images": 1,
+    "generated_images": 11,
+    "output_tokens": 180260,
+    "total_tokens": 180260
+  },
+  "sort": {
+    "question": "Which animals have two legs or four legs?（哪些动物有两条腿或四条腿？）",
+    "categories": [
+      "Two legs",
+      "Four legs"
+    ]
+  }
+}

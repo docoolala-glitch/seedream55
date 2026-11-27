@@ -1,0 +1,277 @@
+{
+  "id": "mwyngkq51f78f0",
+  "topic": "森林里的食物链",
+  "grade": "小学高年级",
+  "count": 12,
+  "title": "森林里的食物链",
+  "status": "ready",
+  "createdAt": 1795763899373,
+  "done": {
+    "planning": true,
+    "drawing": true,
+    "splitting": true,
+    "writing": true,
+    "packing": true
+  },
+  "timings": {
+    "planning": 10.7,
+    "drawing": 141.5,
+    "splitting": 161,
+    "writing": 31.8,
+    "packing": 2.1
+  },
+  "intro": "走进森林，看看动植物之间吃与被吃的关系。",
+  "objects": [
+    "草",
+    "野草莓",
+    "蚂蚱",
+    "毛毛虫",
+    "松鼠",
+    "兔子",
+    "青蛙",
+    "山雀",
+    "蛇",
+    "狐狸",
+    "鹰",
+    "猫头鹰"
+  ],
+  "imagePrompt": "16:9横版，儿童科普插画，扁平卡通风格，色彩明快，背景是简洁完整的夏日森林，有草地、灌木、树干和柔和阳光，但不出现文字、标签、数字和水印。画面中12个对象完整可见、互不重叠、互不遮挡、大小适中、分散在各处，并且每个对象都带白色细描边：左下角一丛绿色的草；草旁有几株红色果实的野草莓；草叶上停着一只绿色蚂蚱；附近叶片上有一只彩色毛毛虫；中景树枝上有一只抱松果的棕色松鼠；草地上有一只长耳白兔；小水塘边蹲着一只绿色青蛙；树枝上站着一只小山雀；灌木丛旁盘着一条花纹蛇；林间空地上有一只橙色狐狸；高处天空有一只展翅飞翔的鹰；右上方粗树枝上站着一只棕色猫头鹰。",
+  "scene": "scene.webp",
+  "base": "base.webp",
+  "width": 2731,
+  "height": 1536,
+  "layers": [
+    {
+      "id": 1,
+      "file": "layer-01.webp",
+      "box": [
+        0,
+        356,
+        531,
+        1000
+      ],
+      "rawName": "前景绿色草丛草叶",
+      "rawDescription": "前景绿色草丛草叶",
+      "isObject": true,
+      "name": "草",
+      "fact": "草是生产者，能通过光合作用制造有机物，是食物链的起点。",
+      "clue": "成片生长在地面，很多植食动物以它为食。",
+      "category": "生产者",
+      "reason": "草能进行光合作用制造有机物"
+    },
+    {
+      "id": 2,
+      "file": "layer-02.webp",
+      "box": [
+        116,
+        626,
+        368,
+        1000
+      ],
+      "rawName": "带绿叶的野草莓植株，结有四颗红色草莓",
+      "rawDescription": "带绿叶的野草莓植株，结有四颗红色草莓",
+      "isObject": true,
+      "name": "野草莓",
+      "fact": "野草莓是生产者，果实可为兔子、昆虫等提供食物。",
+      "clue": "长着绿叶，结出红色小果的植物。",
+      "category": "生产者",
+      "reason": "野草莓是绿色植物，能制造养分"
+    },
+    {
+      "id": 3,
+      "file": "layer-03.webp",
+      "box": [
+        49,
+        457,
+        209,
+        702
+      ],
+      "rawName": "绿色蚂蚱",
+      "rawDescription": "绿色蚂蚱",
+      "isObject": true,
+      "name": "蚂蚱",
+      "fact": "蚂蚱是植食性消费者，吃草叶，会被青蛙、鸟类捕食。",
+      "clue": "绿色会跳的昆虫，常停在草叶上吃草。",
+      "category": "初级消费者",
+      "reason": "蚂蚱主要吃植物的茎叶"
+    },
+    {
+      "id": 4,
+      "file": "layer-04.webp",
+      "box": [
+        153,
+        596,
+        244,
+        758
+      ],
+      "rawName": "带彩色斑点的毛毛虫",
+      "rawDescription": "带彩色斑点的毛毛虫",
+      "isObject": true,
+      "name": "毛毛虫",
+      "fact": "毛毛虫多以植物叶片为食，是食物链中的初级消费者。",
+      "clue": "身体一节一节，在叶片上慢慢爬行的小虫。",
+      "category": "初级消费者",
+      "reason": "毛毛虫以植物叶子为食"
+    },
+    {
+      "id": 5,
+      "file": "layer-05.webp",
+      "box": [
+        180,
+        189,
+        405,
+        533
+      ],
+      "rawName": "抱着松果的棕色松鼠",
+      "rawDescription": "抱着松果的棕色松鼠",
+      "isObject": true,
+      "name": "松鼠",
+      "fact": "松鼠主要吃植物种子、果实，如松果，属于消费者。",
+      "clue": "大尾巴毛茸茸，正抱着一颗松果。",
+      "category": "初级消费者",
+      "reason": "松鼠主要吃松果等植物食物"
+    },
+    {
+      "id": 6,
+      "file": "layer-06.webp",
+      "box": [
+        311,
+        622,
+        482,
+        943
+      ],
+      "rawName": "白色兔子",
+      "rawDescription": "白色兔子",
+      "isObject": true,
+      "name": "兔子",
+      "fact": "兔子是植食性动物，吃青草、野果等，是肉食动物的猎物。",
+      "clue": "白兔长耳短尾，喜欢在草地上吃草。",
+      "category": "初级消费者",
+      "reason": "兔子主要吃草等植物"
+    },
+    {
+      "id": 7,
+      "file": "layer-07.webp",
+      "box": [
+        523,
+        523,
+        627,
+        688
+      ],
+      "rawName": "绿色青蛙",
+      "rawDescription": "绿色青蛙",
+      "isObject": true,
+      "name": "青蛙",
+      "fact": "青蛙捕食昆虫等小动物，又可能被蛇、鸟类捕食。",
+      "clue": "坐在池塘边石头上，擅长捉虫的绿色动物。",
+      "category": "次级消费者",
+      "reason": "青蛙主要捕食昆虫等小动物"
+    },
+    {
+      "id": 8,
+      "file": "layer-08.webp",
+      "box": [
+        401,
+        247,
+        529,
+        426
+      ],
+      "rawName": "蓝橙配色的山雀",
+      "rawDescription": "蓝橙配色的山雀",
+      "isObject": true,
+      "name": "山雀",
+      "fact": "山雀常捕食昆虫，在食物链中属于次级消费者。",
+      "clue": "停在枝头、羽毛蓝橙相间的小鸟。",
+      "category": "次级消费者",
+      "reason": "山雀会吃昆虫，也吃植物种子"
+    },
+    {
+      "id": 9,
+      "file": "layer-09.webp",
+      "box": [
+        605,
+        557,
+        865,
+        893
+      ],
+      "rawName": "吐着信子的棕褐色斑纹蛇",
+      "rawDescription": "吐着信子的棕褐色斑纹蛇",
+      "isObject": true,
+      "name": "蛇",
+      "fact": "蛇是肉食动物，会捕食青蛙、鼠、兔等，也可能被猛禽捕食。",
+      "clue": "没有脚，身体盘起，正吐出细舌头。",
+      "category": "次级消费者",
+      "reason": "蛇主要捕食青蛙、鼠等小动物"
+    },
+    {
+      "id": 10,
+      "file": "layer-10.webp",
+      "box": [
+        631,
+        326,
+        837,
+        609
+      ],
+      "rawName": "橙白配色的狐狸",
+      "rawDescription": "橙白配色的狐狸",
+      "isObject": true,
+      "name": "狐狸",
+      "fact": "狐狸是杂食性肉食动物，可捕食兔、鼠等小型动物。",
+      "clue": "橙红色皮毛、大尾巴，站在草地里。",
+      "category": "次级消费者",
+      "reason": "狐狸吃小动物，也吃植物果实"
+    },
+    {
+      "id": 11,
+      "file": "layer-11.webp",
+      "box": [
+        525,
+        11,
+        732,
+        273
+      ],
+      "rawName": "展翅飞行的白头鹰",
+      "rawDescription": "展翅飞行的白头鹰",
+      "isObject": true,
+      "name": "鹰",
+      "fact": "鹰是猛禽，捕食小动物，在食物链中常处于较高营养级。",
+      "clue": "展翅飞在天空，目光锐利的大型猛禽。",
+      "category": "顶级捕食者",
+      "reason": "鹰处在食物链高位，捕食多种动物"
+    },
+    {
+      "id": 12,
+      "file": "layer-12.webp",
+      "box": [
+        775,
+        86,
+        917,
+        356
+      ],
+      "rawName": "站在树枝上的棕色猫头鹰",
+      "rawDescription": "站在树枝上的棕色猫头鹰",
+      "isObject": true,
+      "name": "猫头鹰",
+      "fact": "猫头鹰是夜行性猛禽，主要捕食鼠类等小型动物。",
+      "clue": "长着圆脸大眼，夜间捕猎的飞鸟。",
+      "category": "顶级捕食者",
+      "reason": "猫头鹰是夜间猛禽，天敌很少"
+    }
+  ],
+  "usage": {
+    "input_images": 1,
+    "generated_images": 13,
+    "output_tokens": 213009,
+    "total_tokens": 213009
+  },
+  "sort": {
+    "question": "按食物链角色分一分",
+    "categories": [
+      "生产者",
+      "初级消费者",
+      "次级消费者",
+      "顶级捕食者"
+    ]
+  },
+  "subject": "科学"
+}
