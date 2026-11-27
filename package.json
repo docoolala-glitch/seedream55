@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "demo": "node scripts/build-demo.mjs"
   },
   "dependencies": {
     "sharp": "^0.35.5"

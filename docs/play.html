@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互动场景课件</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="play">
+  <div id="loading" class="center-msg">正在打开课件…</div>
+  <div id="app" hidden>
+    <div class="topbar">
+      <div class="title">
+        <a class="back" href="./">← 返回课件列表</a>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="modes" id="modes">
+        <button data-mode="explore" aria-pressed="true">探索</button>
+        <button data-mode="find" aria-pressed="false">找一找</button>
+        <button data-mode="sort" aria-pressed="false" hidden>分一分</button>
+        <button data-mode="puzzle" aria-pressed="false">拼一拼</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="stage" id="stage"><span class="badge">图片由 AI 生成</span></div>
+      <aside class="side" id="side"></aside>
+    </div>
+  </div>
+</main>
+<script src="play.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@ init().catch((e) => {
 
 async function init() {
   if (!/^[a-z0-9]+$/.test(id)) throw new Error('缺少课件编号');
-  const res = await fetch(`/lessons/${id}/lesson.json`);
+  const res = await fetch(`lessons/${id}/lesson.json`);
   if (!res.ok) throw new Error('没有找到这份课件');
   lesson = await res.json();
   if (lesson.status !== 'ready') throw new Error('课件还没有生成完成');
@@ -37,7 +37,7 @@ async function init() {
 
   const base = new Image();
   base.className = 'base';
-  base.src = `/lessons/${id}/${lesson.base}`;
+  base.src = `lessons/${id}/${lesson.base}`;
   base.alt = '';
   stage.prepend(base);
 
@@ -74,7 +74,7 @@ function addLayer(layer) {
       resolve();
     };
     img.onerror = resolve;
-    img.src = `/lessons/${id}/${layer.file}`;
+    img.src = `lessons/${id}/${layer.file}`;
     layer.el = img;
     stage.append(img);
   });
@@ -288,7 +288,7 @@ function showPuzzle() {
       <p class="big" id="puzzleMsg">${esc(state.puzzleMsg)}</p>
       <div class="progress"><i id="puzzleBar" style="width:${(state.placed.size / objects.length) * 100}%"></i></div>
       <div class="tray" id="tray">${state.trayOrder
-        .map((o) => `<div class="piece ${state.placed.has(o.id) ? 'done' : ''}" data-id="${o.id}" title="${esc(o.name)}"><img src="/lessons/${id}/${o.file}" alt="${esc(o.name)}"></div>`)
+        .map((o) => `<div class="piece ${state.placed.has(o.id) ? 'done' : ''}" data-id="${o.id}" title="${esc(o.name)}"><img src="lessons/${id}/${o.file}" alt="${esc(o.name)}"></div>`)
         .join('')}</div>
       <button class="btn" data-act="again" ${done ? '' : 'hidden'}>再玩一次</button>
     </section>`;

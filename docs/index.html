@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景课件演示 · Seedream 5.5</title>
+<meta name="description" content="用 Seedream 5.5 的图层拆分，把一张 AI 生成的插画变成可以点、可以找、可以分类、可以拼装的互动课件。">
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo-hero { padding: 28px 0 8px; }
+  .demo-hero h1 { font-size: clamp(28px, 5vw, 40px); }
+  .demo-hero p { color: var(--muted); max-width: 46em; margin-top: 8px; font-size: 17px; }
+  .notice { margin-top: 16px; padding: 12px 16px; border-radius: var(--radius); background: #fff7e8; border: 1px solid #f1d9a8; color: #6b4a12; font-size: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .steps .panel b { display: block; color: var(--brand); margin-bottom: 2px; }
+  .steps .panel { font-size: 14px; color: var(--muted); }
+  .demo-card { text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
+  .demo-card:hover { transform: translateY(-2px); border-color: var(--brand); }
+  .subject { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, #fff); padding: 1px 10px; border-radius: 999px; margin-top: 4px; }
+  .edits { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .edits figure { margin: 0; }
+  .edits img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .edits figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .edits figcaption b { color: var(--ink); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--brand); }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="demo-hero">
+    <h1>一张图，变成一节可以玩的课</h1>
+    <p>老师输入学科和主题，Seedream 5.5 画出场景并把里面的每个事物拆成独立图层，再由对话模型写出知识卡和分类任务。学生打开的是纯静态页面，不再调用任何模型。</p>
+    <p class="notice">这里的图片、知识卡和分类全部由 AI 生成，<b>没有经过教师审核</b>，其中有已知的错误，仅用于演示技术效果，请勿直接用于教学。</p>
+  </header>
+
+  <h2>四种玩法</h2>
+  <div class="steps">
+    <div class="panel"><b>探索</b>点画面里的事物，看它的名称和一条知识。</div>
+    <div class="panel"><b>找一找</b>根据线索在画面里找出对应的事物。</div>
+    <div class="panel"><b>分一分</b>把事物从画面里拖进正确的类别。</div>
+    <div class="panel"><b>拼一拼</b>事物都跑出了画面，把它们拖回原位。</div>
+  </div>
+
+  <h2>各学科案例（点击试玩）</h2>
+  <div class="grid">
+    <a class="panel lesson demo-card" href="play.html?id=mwymzuu14b6856">
+      <div class="thumb"><img src="lessons/mwymzuu14b6856/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">科学</p>
+      <h3>池塘生态系统</h3>
+      <p class="hint">小学中年级 · 13 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：动物 / 植物</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyngkq51f78f0">
+      <div class="thumb"><img src="lessons/mwyngkq51f78f0/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">科学</p>
+      <h3>森林里的食物链</h3>
+      <p class="hint">小学高年级 · 12 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：生产者 / 初级消费者 / 次级消费者 / 顶级捕食者</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyo7taie1e20d">
+      <div class="thumb"><img src="lessons/mwyo7taie1e20d/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">语文</p>
+      <h3>古诗里的春天意象</h3>
+      <p class="hint">小学中年级 · 10 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：动景 / 静景</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyo7tbb3b595f">
+      <div class="thumb"><img src="lessons/mwyo7tbb3b595f/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">英语</p>
+      <h3>农场动物大集合</h3>
+      <p class="hint">小学低年级 · 10 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：Two legs / Four legs</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyo7tbd2a3e66">
+      <div class="thumb"><img src="lessons/mwyo7tbd2a3e66/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">数学</p>
+      <h3>生活中的立体图形</h3>
+      <p class="hint">小学中年级 · 10 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：长方体 / 圆柱 / 球 / 其他立体</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyodtrof2b591">
+      <div class="thumb"><img src="lessons/mwyodtrof2b591/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">物理</p>
+      <h3>生活中的杠杆</h3>
+      <p class="hint">初中 · 9 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：省力杠杆 / 费力杠杆 / 等臂杠杆</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=o2testmwynu8sp">
+      <div class="thumb"><img src="lessons/o2testmwynu8sp/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">化学</p>
+      <h3>实验室制取氧气</h3>
+      <p class="hint">初中 · 7 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：加热配套 / 导气配套 / 盛水集气</p>
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyodtrm84e9bc">
+      <div class="thumb"><img src="lessons/mwyodtrm84e9bc/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">地理</p>
+      <h3>太阳系大家族</h3>
+      <p class="hint">小学高年级 · 9 个对象 · 探索 / 找一找 / 拼一拼</p>
+      
+    </a>
+    <a class="panel lesson demo-card" href="play.html?id=mwyodtrq8758a4">
+      <div class="thumb"><img src="lessons/mwyodtrq8758a4/scene.webp" alt="" loading="lazy"></div>
+      <p class="subject">音乐</p>
+      <h3>中国民族乐器大观</h3>
+      <p class="hint">小学高年级 · 10 个对象 · 探索 / 找一找 / 分一分 / 拼一拼</p>
+      <p class="hint">分类任务：吹奏乐器 / 拉弦乐器 / 弹拨乐器</p>
+    </a>
+  </div>
+
+  <h2>框选编辑：只改指定的地方</h2>
+  <p class="hint" style="margin-bottom:12px">同一张“加热高锰酸钾制取氧气”的装置图，用带坐标的提示词做三次局部编辑。编辑区域以外的画面几乎不变，可以用来修正错误，也可以故意制造错误做“找错误”练习。</p>
+  <div class="edits">
+    <figure><img src="lessons/o2testmwynu8sp/scene.webp" alt="原图" loading="lazy"><figcaption><b>原图</b>　模型第一次生成的装置图。铁夹夹在了试管底部，是错的。</figcaption></figure>
+    <figure><img src="lessons/o2testmwynu8sp/edit-clamp.jpg" alt="修正铁夹" loading="lazy"><figcaption><b>修正铁夹</b>　框选铁架台和试管，让铁夹改夹在靠近管口处。</figcaption></figure>
+    <figure><img src="lessons/o2testmwynu8sp/edit-cotton.jpg" alt="去掉棉花" loading="lazy"><figcaption><b>去掉棉花</b>　只框选试管口，去掉棉花，其余画面完全不变。</figcaption></figure>
+    <figure><img src="lessons/o2testmwynu8sp/edit-tilt.jpg" alt="试管口朝上" loading="lazy"><figcaption><b>试管口朝上</b>　把试管改成管口朝上，导管自动改道接入水槽。</figcaption></figure>
+  </div>
+
+  <h2>是怎么做出来的</h2>
+  <div class="steps">
+    <div class="panel"><b>1. 策划</b>对话模型按学科特点列出要学的对象，并写出画面提示词。</div>
+    <div class="panel"><b>2. 生图</b>Seedream 5.5 生成一张 16:9 的场景插画。</div>
+    <div class="panel"><b>3. 拆分</b>Seedream 5.5 把每个对象拆成透明图层，并补全底图。</div>
+    <div class="panel"><b>4. 写卡</b>对话模型看图写名称、知识点、线索和分类。</div>
+    <div class="panel"><b>5. 压缩</b>图层按显示大小转成 WebP，一份课件不到 1 MB。</div>
+  </div>
+
+  <footer>
+    源码与说明：<a href="https://github.com/zhgarylu/seedream55">github.com/zhgarylu/seedream55</a>
+  </footer>
+</main>
+</body>
+</html>
