@@ -9,6 +9,10 @@ const OUT = path.join(ROOT, 'docs');
 
 // 要放进演示站的课件。subject 用来补上早期课件缺少的学科字段。
 const DEMOS = [
+  { id: 'mwz5b11i2bf6ac' }, // 图解标签：花的结构
+  { id: 'mwz5n38s68c0d4' }, // 图解标签：火山的内部结构
+  { id: 'mwz5n38673da6f' }, // 过程时间轴：菜豆的一生
+  { id: 'mwz5n38q809827' }, // 过程时间轴：蝴蝶的一生
   { id: 'mwymzuu14b6856', subject: '科学' },
   { id: 'mwyngkq51f78f0', subject: '科学' },
   { id: 'mwyo7taie1e20d' },
@@ -33,7 +37,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'lessons'), { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-for (const f of ['play.html', 'play.js', 'style.css']) fs.copyFileSync(path.join(ROOT, 'public', f), path.join(OUT, f));
+for (const f of ['play.html', 'play.js', 'label.html', 'label.js', 'process.html', 'process.js', 'style.css']) fs.copyFileSync(path.join(ROOT, 'public', f), path.join(OUT, f));
 
 const lessons = [];
 for (const demo of DEMOS) {
@@ -51,7 +55,8 @@ for (const demo of DEMOS) {
   const dst = path.join(OUT, 'lessons', demo.id);
   fs.mkdirSync(dst);
   // 只复制课件实际引用的文件
-  for (const f of [lesson.scene, lesson.base, ...lesson.layers.map((l) => l.file)]) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  const files = lesson.type === 'process' ? lesson.steps.map((s) => s.file) : [lesson.scene, lesson.base, ...lesson.layers.map((l) => l.file)];
+  for (const f of new Set(files)) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   fs.writeFileSync(path.join(dst, 'lesson.json'), JSON.stringify(lesson, null, 2));
   lessons.push(lesson);
 }
@@ -60,17 +65,31 @@ const editDir = path.join(ROOT, 'lessons', EDIT_LESSON);
 const edits = EDITS.filter((e) => fs.existsSync(path.join(editDir, e.file)) && fs.existsSync(path.join(OUT, 'lessons', EDIT_LESSON)));
 for (const e of edits) fs.copyFileSync(path.join(editDir, e.file), path.join(OUT, 'lessons', EDIT_LESSON, e.file));
 
+// 三类课件各自的页面、规模说明和玩法
+const KINDS = {
+  scene: (l) => ({ page: 'play.html', size: `${l.layers.filter((x) => x.isObject).length} 个对象`, modes: ['探索', '找一找', ...(l.sort ? ['分一分'] : []), '拼一拼'] }),
+  label: (l) => ({ page: 'label.html', size: `${l.labels.length} 个标签`, modes: ['认一认', '填标签'] }),
+  process: (l) => ({ page: 'process.html', size: `${l.steps.length} 步`, modes: ['看过程', '排顺序'] }),
+};
 const card = (l) => {
-  const objects = l.layers.filter((x) => x.isObject).length;
-  const modes = ['探索', '找一找', ...(l.sort ? ['分一分'] : []), '拼一拼'];
-  return `<a class="panel lesson demo-card" href="play.html?id=${l.id}">
+  const k = (KINDS[l.type] || KINDS.scene)(l);
+  return `<a class="panel lesson demo-card" href="${k.page}?id=${l.id}">
       <div class="thumb"><img src="lessons/${l.id}/${l.scene}" alt="" loading="lazy"></div>
       <p class="subject">${esc(l.subject)}</p>
       <h3>${esc(l.title)}</h3>
-      <p class="hint">${esc(l.grade)} · ${objects} 个对象 · ${modes.join(' / ')}</p>
+      <p class="hint">${esc(l.grade)} · ${k.size} · ${k.modes.join(' / ')}</p>
       ${l.sort ? `<p class="hint">分类任务：${esc(l.sort.categories.join(' / '))}</p>` : ''}
     </a>`;
 };
+const of = (type) => lessons.filter((l) => (l.type || 'scene') === type);
+const section = (type, title, text) =>
+  of(type).length
+    ? `<h2>${title}</h2>
+  <p class="hint" style="margin-bottom:12px">${text}</p>
+  <div class="grid">
+    ${of(type).map(card).join('\n    ')}
+  </div>`
+    : '';
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -78,7 +97,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>场景课件演示 · Seedream 5.5</title>
-<meta name="description" content="用 Seedream 5.5 的图层拆分，把一张 AI 生成的插画变成可以点、可以找、可以分类、可以拼装的互动课件。">
+<meta name="description" content="用 Seedream 5.5 的图层拆分、富文本 OCR 和多轮编辑，把 AI 生成的插画变成可以互动的课件。">
 <link rel="stylesheet" href="style.css">
 <style>
   .demo-hero { padding: 28px 0 8px; }
@@ -104,22 +123,15 @@ const html = `<!doctype html>
 <main class="page">
   <header class="demo-hero">
     <h1>一张图，变成一节可以玩的课</h1>
-    <p>老师输入学科和主题，Seedream 5.5 画出场景并把里面的每个事物拆成独立图层，再由对话模型写出知识卡和分类任务。学生打开的是纯静态页面，不再调用任何模型。</p>
+    <p>老师输入学科和主题，Seedream 5.5 负责画图、拆图层、认文字、连续编辑，对话模型负责写知识卡。学生打开的是纯静态页面，不再调用任何模型。</p>
     <p class="notice">这里的图片、知识卡和分类全部由 AI 生成，<b>没有经过教师审核</b>，其中有已知的错误，仅用于演示技术效果，请勿直接用于教学。</p>
   </header>
 
-  <h2>四种玩法</h2>
-  <div class="steps">
-    <div class="panel"><b>探索</b>点画面里的事物，看它的名称和一条知识。</div>
-    <div class="panel"><b>找一找</b>根据线索在画面里找出对应的事物。</div>
-    <div class="panel"><b>分一分</b>把事物从画面里拖进正确的类别。</div>
-    <div class="panel"><b>拼一拼</b>事物都跑出了画面，把它们拖回原位。</div>
-  </div>
+  ${section('label', '图解标签：图上的字能被认出来、拿下来', 'Seedream 5.5 先画出带文字标注的图解，拆分图层时再用富文本 OCR 认出每个标签的文字和位置。标签被抽走后，学生把名称放回正确的地方。这是 5.5 新增的能力。')}
 
-  <h2>各学科案例（点击试玩）</h2>
-  <div class="grid">
-    ${lessons.map(card).join('\n    ')}
-  </div>
+  ${section('process', '过程时间轴：同一个画面，一步一步变', '第一张图画好后，后面每一步都是在上一张图上做修改。Seedream 5.5 的多轮编辑一致性让场景和视角保持不变，只有该变的在变。可以沿时间轴翻看，也可以给打乱的画面排序。')}
+
+  ${section('scene', '互动场景：把画面里的事物一个个拆出来', '一张场景图里的每个事物都被拆成独立的透明图层，被遮住的部分和底图会自动补全。四种玩法：探索、找一找、分一分、拼一拼。')}
 
   ${
     edits.length
@@ -133,11 +145,11 @@ const html = `<!doctype html>
 
   <h2>是怎么做出来的</h2>
   <div class="steps">
-    <div class="panel"><b>1. 策划</b>对话模型按学科特点列出要学的对象，并写出画面提示词。</div>
-    <div class="panel"><b>2. 生图</b>Seedream 5.5 生成一张 16:9 的场景插画。</div>
-    <div class="panel"><b>3. 拆分</b>Seedream 5.5 把每个对象拆成透明图层，并补全底图。</div>
+    <div class="panel"><b>1. 策划</b>对话模型按学科和年级，定下要学的内容，写出画面提示词。</div>
+    <div class="panel"><b>2. 生图</b>Seedream 5.5 画出场景、带标注的图解，或过程的第一步。</div>
+    <div class="panel"><b>3. 加工</b>拆成图层、识别文字，或在上一张图上连续编辑。</div>
     <div class="panel"><b>4. 写卡</b>对话模型看图写名称、知识点、线索和分类。</div>
-    <div class="panel"><b>5. 压缩</b>图层按显示大小转成 WebP，一份课件不到 1 MB。</div>
+    <div class="panel"><b>5. 压缩</b>图片转成 WebP，一份课件不到 1 MB。</div>
   </div>
 
   <footer>

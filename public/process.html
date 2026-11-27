@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>过程时间轴课件</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="play">
+  <div id="loading" class="center-msg">正在打开课件…</div>
+  <div id="app" hidden>
+    <div class="topbar">
+      <div class="title">
+        <a class="back" href="./">← 返回课件列表</a>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="modes" id="modes">
+        <button data-mode="watch" aria-pressed="true">看过程</button>
+        <button data-mode="order" aria-pressed="false">排顺序</button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+<script src="process.js"></script>
+</body>
+</html>

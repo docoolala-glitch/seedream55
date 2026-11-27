@@ -28,6 +28,10 @@
       <input id="topic" maxlength="60" required placeholder="例如：池塘生态系统、古诗里的春天、生活中的立体图形">
     </label>
     <label class="field">
+      <span>课件类型</span>
+      <select id="type"></select>
+    </label>
+    <label class="field">
       <span>学科</span>
       <select id="subject"></select>
     </label>
@@ -41,15 +45,11 @@
       </select>
     </label>
     <label class="field">
-      <span>对象数量</span>
-      <select id="count">
-        <option>8</option>
-        <option selected>12</option>
-        <option>16</option>
-        <option>20</option>
-      </select>
+      <span id="countLabel">对象数量</span>
+      <select id="count"></select>
     </label>
     <button id="submit" class="btn primary" type="submit">生成课件</button>
+    <p class="hint" id="typeHint"></p>
     <p class="hint" id="formHint">生成一份课件要调用模型生图并拆分图层，通常需要几分钟，费用约几元（随对象数量增加）。</p>
   </form>
 
@@ -59,8 +59,16 @@
 </main>
 
 <script>
-const STAGES = { planning: '正在策划场景…', drawing: '正在绘制场景图…', splitting: '正在拆分图层…（最耗时）', writing: '正在编写知识卡…', packing: '正在压缩图片…' };
-const STAGE_NAMES = { planning: '策划场景', drawing: '绘制场景图', splitting: '拆分图层', writing: '编写知识卡', packing: '压缩图片' };
+const STAGES = { planning: '正在策划…', drawing: '正在绘制…', splitting: '正在拆分图层…（最耗时）', editing: '正在逐步编辑画面…', writing: '正在编写知识卡…', packing: '正在压缩图片…' };
+const STAGE_NAMES = { planning: '策划', drawing: '绘制', splitting: '拆分图层', editing: '逐步编辑', writing: '编写知识卡', packing: '压缩图片' };
+// 三类课件各自的学生端页面、数量单位和说明
+const PAGES = { scene: 'play.html', label: 'label.html', process: 'process.html' };
+const TYPE_HINTS = {
+  scene: '互动场景：画一张场景图，把里面的事物拆成图层，可以点、找、分类、拼回去。',
+  label: '图解标签：画一张带文字标注的图解，识别出每个标签，让学生把名称放回正确位置。',
+  process: '过程时间轴：同一个画面连续编辑出几个阶段，可以沿时间轴翻看、给打乱的画面排序。',
+};
+let types = [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let timer = null;
@@ -111,13 +119,16 @@ async function refresh() {
 
 function card(l) {
   const thumb = l.scene ? `<img src="lessons/${l.id}/${l.scene}" alt="">` : '<div class="thumb-empty"></div>';
-  const meta = `${esc(l.subject || '科学')} · ${esc(l.grade)} · ${l.status === 'ready' ? l.layers.filter((x) => x.isObject).length : l.count} 个对象`;
+  const type = types.find((t) => t.id === (l.type || 'scene')) || { id: 'scene', label: '互动场景', unit: '个对象' };
+  let n = l.count;
+  if (l.status === 'ready') n = type.id === 'process' ? l.steps.length : type.id === 'label' ? l.labels.length : l.layers.filter((x) => x.isObject).length;
+  const meta = `${esc(type.label)} · ${esc(l.subject || '科学')} · ${esc(l.grade)} · ${n} ${type.unit}`;
   let state;
-  if (l.status === 'ready') state = `<a class="btn primary" href="play.html?id=${l.id}">打开课件</a>`;
+  if (l.status === 'ready') state = `<a class="btn primary" href="${PAGES[l.type] || PAGES.scene}?id=${l.id}">打开课件</a>`;
   else if (l.status === 'error')
     state = `<p class="state error">在“${STAGE_NAMES[l.failedAt] || '生成'}”这一步失败：${esc(l.error)}</p>
       <button class="btn" data-retry="${l.id}">从这一步重试</button>`;
-  else state = `<p class="state busy"><span class="spinner"></span>${STAGES[l.status]}</p>`;
+  else state = `<p class="state busy"><span class="spinner"></span>${STAGES[l.status]}${l.note ? `（${esc(l.note)}）` : ''}</p>`;
   return `<article class="panel lesson">
     <div class="thumb">${thumb}</div>
     <h3>${esc(l.title)}</h3>
@@ -131,7 +142,7 @@ $('create').addEventListener('submit', async (e) => {
   const btn = $('submit');
   btn.disabled = true;
   try {
-    await post('api/lessons', { subject: $('subject').value, topic: $('topic').value, grade: $('grade').value, count: Number($('count').value) });
+    await post('api/lessons', { type: $('type').value, subject: $('subject').value, topic: $('topic').value, grade: $('grade').value, count: Number($('count').value) });
     $('topic').value = '';
     $('formHint').classList.remove('error');
     $('formHint').textContent = '已开始生成，可以留在本页等待，完成后会出现“打开课件”。';
@@ -183,6 +194,23 @@ $('login').addEventListener('submit', async (e) => {
     hint.textContent = err.message;
   }
 });
+
+function showType() {
+  const t = types.find((x) => x.id === $('type').value);
+  if (!t) return;
+  $('countLabel').textContent = { scene: '对象数量', label: '标签数量', process: '步数' }[t.id];
+  $('count').innerHTML = t.counts.map((c, i) => `<option ${i === Math.min(1, t.counts.length - 1) ? 'selected' : ''}>${c}</option>`).join('');
+  $('typeHint').textContent = TYPE_HINTS[t.id];
+}
+$('type').addEventListener('change', showType);
+fetch('api/types')
+  .then((r) => r.json())
+  .then((list) => {
+    types = list;
+    $('type').innerHTML = list.map((t) => `<option value="${t.id}">${esc(t.label)}</option>`).join('');
+    showType();
+    refresh();
+  });
 
 // 服务端没设密码（只在本机用）时直接显示生成表单
 fetch('api/config')

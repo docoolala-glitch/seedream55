@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { buildLesson, SUBJECTS } from './lib/pipeline.mjs';
+import { buildLesson, SUBJECTS, TYPES, stagesOf } from './lib/pipeline.mjs';
 import { apiKey } from './lib/ark.mjs';
 
 const ROOT = import.meta.dirname;
@@ -132,7 +132,10 @@ async function createLesson(req, res) {
   const topic = String(input.topic || '').trim().slice(0, 60);
   const subject = Object.hasOwn(SUBJECTS, input.subject) ? input.subject : '科学';
   const grade = GRADES.includes(input.grade) ? input.grade : GRADES[1];
-  const count = Math.max(4, Math.min(30, Number(input.count) || 12));
+  const type = Object.hasOwn(TYPES, input.type) ? input.type : 'scene';
+  // 数量的含义随类型不同（对象数 / 标签数 / 步数），只接受该类型允许的取值
+  const counts = TYPES[type].counts;
+  const count = counts.includes(Number(input.count)) ? Number(input.count) : counts[Math.min(1, counts.length - 1)];
   if (!topic) return send(res, 400, { error: '请填写课件主题' });
   if (!apiKey()) return send(res, 500, { error: '服务端未配置 ARK_API_KEY' });
   const today = listLessons().filter((l) => Date.now() - l.createdAt < 24 * 3600 * 1000).length;
@@ -140,6 +143,7 @@ async function createLesson(req, res) {
 
   const lesson = {
     id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
+    type,
     subject,
     topic,
     grade,
@@ -175,12 +179,11 @@ function retryLesson(res, id) {
   const lesson = readLesson(id);
   if (lesson.status !== 'error' || running.has(id)) return send(res, 409, { error: '这份课件不需要重试' });
   if (!apiKey()) return send(res, 500, { error: '服务端未配置 ARK_API_KEY' });
-  lesson.status = STAGE_ORDER.find((s) => !lesson.done?.[s]) || 'packing';
+  lesson.status = stagesOf(lesson).find((s) => !lesson.done?.[s]) || 'packing';
   writeLesson(lesson);
   send(res, 200, lesson);
   runLesson(lesson);
 }
-const STAGE_ORDER = ['planning', 'drawing', 'splitting', 'writing', 'packing'];
 
 const LOOPBACK = ['127.0.0.1', 'localhost', '::1'];
 if (!LOOPBACK.includes(HOST) && !PASSWORD) {
@@ -195,6 +198,8 @@ http
       const p = decodeURIComponent(url.pathname);
 
       if (p === '/api/subjects' && req.method === 'GET') return send(res, 200, Object.keys(SUBJECTS));
+      if (p === '/api/types' && req.method === 'GET')
+        return send(res, 200, Object.entries(TYPES).map(([id, t]) => ({ id, label: t.label, counts: t.counts, unit: t.unit })));
       if (p === '/api/lessons' && req.method === 'GET') return send(res, 200, listLessons());
       if (p === '/api/config' && req.method === 'GET') return send(res, 200, { passwordRequired: !!PASSWORD });
       if (p === '/api/login' && req.method === 'POST') return await login(req, res);
