@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景课件工坊</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>场景课件工坊</h1>
+    <p>输入一个主题，生成一张可以点、可以找、可以拼的互动场景课件。</p>
+  </header>
+
+  <form id="create" class="panel create">
+    <label class="field grow">
+      <span>课件主题</span>
+      <input id="topic" maxlength="60" required placeholder="例如：池塘生态系统、古诗里的春天、生活中的立体图形">
+    </label>
+    <label class="field">
+      <span>学科</span>
+      <select id="subject"></select>
+    </label>
+    <label class="field">
+      <span>年级</span>
+      <select id="grade">
+        <option>小学低年级</option>
+        <option selected>小学中年级</option>
+        <option>小学高年级</option>
+        <option>初中</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>对象数量</span>
+      <select id="count">
+        <option>8</option>
+        <option selected>12</option>
+        <option>16</option>
+        <option>20</option>
+      </select>
+    </label>
+    <button id="submit" class="btn primary" type="submit">生成课件</button>
+    <p class="hint" id="formHint">生成一份课件要调用模型生图并拆分图层，通常需要几分钟，费用约几元（随对象数量增加）。</p>
+  </form>
+
+  <h2>我的课件</h2>
+  <div id="list" class="grid"></div>
+  <p id="empty" class="hint" hidden>还没有课件，先在上面生成一份。</p>
+</main>
+
+<script>
+const STAGES = { planning: '正在策划场景…', drawing: '正在绘制场景图…', splitting: '正在拆分图层…（最耗时）', writing: '正在编写知识卡…', packing: '正在压缩图片…' };
+const STAGE_NAMES = { planning: '策划场景', drawing: '绘制场景图', splitting: '拆分图层', writing: '编写知识卡', packing: '压缩图片' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let timer = null;
+
+async function refresh() {
+  let lessons = [];
+  try {
+    lessons = await (await fetch('/api/lessons')).json();
+  } catch {
+    return;
+  }
+  $('empty').hidden = lessons.length > 0;
+  $('list').innerHTML = lessons.map(card).join('');
+  clearTimeout(timer);
+  if (lessons.some((l) => STAGES[l.status])) timer = setTimeout(refresh, 3000);
+}
+
+function card(l) {
+  const thumb = l.scene ? `<img src="/lessons/${l.id}/${l.scene}" alt="">` : '<div class="thumb-empty"></div>';
+  const meta = `${esc(l.subject || '科学')} · ${esc(l.grade)} · ${l.status === 'ready' ? l.layers.filter((x) => x.isObject).length : l.count} 个对象`;
+  let state;
+  if (l.status === 'ready') state = `<a class="btn primary" href="play.html?id=${l.id}">打开课件</a>`;
+  else if (l.status === 'error')
+    state = `<p class="state error">在“${STAGE_NAMES[l.failedAt] || '生成'}”这一步失败：${esc(l.error)}</p>
+      <button class="btn" data-retry="${l.id}">从这一步重试</button>`;
+  else state = `<p class="state busy"><span class="spinner"></span>${STAGES[l.status]}</p>`;
+  return `<article class="panel lesson">
+    <div class="thumb">${thumb}</div>
+    <h3>${esc(l.title)}</h3>
+    <p class="hint">${meta}</p>
+    ${state}
+  </article>`;
+}
+
+$('create').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('submit');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/lessons', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subject: $('subject').value, topic: $('topic').value, grade: $('grade').value, count: Number($('count').value) }),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || '提交失败');
+    $('topic').value = '';
+    $('formHint').classList.remove('error');
+    $('formHint').textContent = '已开始生成，可以留在本页等待，完成后会出现“打开课件”。';
+    refresh();
+  } catch (err) {
+    $('formHint').classList.add('error');
+    $('formHint').textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('list').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-retry]');
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const res = await fetch(`/api/lessons/${btn.dataset.retry}/retry`, { method: 'POST' });
+    if (!res.ok) throw new Error((await res.json()).error || '重试失败');
+  } catch (err) {
+    $('formHint').classList.add('error');
+    $('formHint').textContent = err.message;
+  }
+  refresh();
+});
+
+fetch('/api/subjects')
+  .then((r) => r.json())
+  .then((list) => {
+    $('subject').innerHTML = list.map((s) => `<option>${esc(s)}</option>`).join('');
+  });
+
+refresh();
+</script>
+</body>
+</html>
