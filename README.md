@@ -12,7 +12,7 @@
 
 演示站点在 [`docs/`](docs/) 目录，是不依赖服务端的静态页面，包含九份课件（科学、语文、英语、数学、物理、化学、地理、音乐）。
 
-- 仓库开启 GitHub Pages 后（Settings → Pages，分支选 `main`，目录选 `/docs`），访问地址是 `https://zhgarylu.github.io/seedream55/`。
+- 仓库开启 GitHub Pages 后（Settings → Pages，分支选 `main`，目录选 `/docs`），访问地址是 `https://docoolala-glitch.github.io/seedream55/`。
 - 本地查看：
 
 ```bash
