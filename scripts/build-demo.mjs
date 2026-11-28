@@ -152,9 +152,6 @@ const html = `<!doctype html>
     <div class="panel"><b>5. 压缩</b>图片转成 WebP，一份课件不到 1 MB。</div>
   </div>
 
-  <footer>
-    源码与说明：<a href="https://github.com/zhgarylu/seedream55">github.com/zhgarylu/seedream55</a>
-  </footer>
 </main>
 </body>
 </html>
